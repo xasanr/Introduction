@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Animated Landing</title>
+<style>
+body, html{
+  margin:0;
+  padding:0;
+  font-family:Arial;
+  overflow-x:hidden;
+  background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  color:white;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 50px;
+  background: rgba(0,0,0,0.6);
+  position: fixed;
+  width:100%;
+  z-index:10;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 15px;
+  font-weight:bold;
+}
+
+.logo{
+  font-size:28px;
+  color:#00ffea;
+  text-shadow:0 0 15px #00ffea;
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  perspective:1000px;
+}
+
+.cube{
+  width:200px;
+  height:200px;
+  position:relative;
+  transform-style: preserve-3d;
+  animation:spin 10s infinite linear;
+}
+
+.cube div{
+  position:absolute;
+  width:200px;
+  height:200px;
+  background: rgba(255,255,255,0.1);
+  border:2px solid #00ffea;
+  box-shadow:0 0 30px #00ffea;
+}
+
+.front{transform:translateZ(100px);}
+.back{transform:rotateY(180deg) translateZ(100px);}
+.left{transform:rotateY(-90deg) translateZ(100px);}
+.right{transform:rotateY(90deg) translateZ(100px);}
+.top{transform:rotateX(90deg) translateZ(100px);}
+.bottom{transform:rotateX(-90deg) translateZ(100px);}
+
+@keyframes spin{
+0%{transform:rotateX(0) rotateY(0);}
+100%{transform:rotateX(360deg) rotateY(360deg);}
+}
+
+.section{
+  padding:100px 40px;
+  text-align:center;
+}
+
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  width:260px;
+  height:180px;
+  margin:20px;
+  background: linear-gradient(120deg,#ff0080,#7928ca);
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  color:white;
+  transition:0.7s;
+}
+
+.card:hover{
+  transform: rotateY(15deg) scale(1.1);
+  box-shadow:0 0 40px #ff0080,0 0 60px #7928ca;
+}
+
+footer{
+  padding:40px;
+  text-align:center;
+  background:black;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">3D LANDING</div>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="cube">
+    <div class="front"></div>
+    <div class="back"></div>
+    <div class="left"></div>
+    <div class="right"></div>
+    <div class="top"></div>
+    <div class="bottom"></div>
+  </div>
+  <h1 style="margin-top:40px; text-shadow:0 0 20px #00ffea;">3D Animated Hero</h1>
+  <p>Interactive, modern and premium design</p>
+</div>
+
+<div class="section">
+  <h1>Our Services</h1>
+  <div class="cards">
+    <div class="card">Web Development</div>
+    <div class="card">Mobile App</div>
+    <div class="card">3D Design</div>
+    <div class="card">Marketing</div>
+  </div>
+</div>
+
+<footer>
+  © 2026 3D Landing Page
+</footer>
+
+<script>
+// Oddiy interaktiv effekt: cube mouse movement
+var cube = document.querySelector('.cube');
+document.onmousemove = function(e){
+  var x = (window.innerWidth/2 - e.pageX)/20;
+  var y = (window.innerHeight/2 - e.pageY)/20;
+  cube.style.transform = "rotateY("+x+"deg) rotateX("+y+"deg)";
+};
+</script>
+
+</body>
+</html>
